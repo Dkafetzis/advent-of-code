@@ -26,4 +26,15 @@ public final class Helper {
                 resourceAsStream,
                 StandardCharsets.UTF_8)).lines();
     }
+
+    public static Stream<String> inputCharacters(String resourceName) {
+        Objects.requireNonNull(
+                Helper.class.getClassLoader().getResource(resourceName),
+                "Input resource not found on classpath: " + resourceName);
+        InputStream resourceAsStream = Helper.class.getClassLoader().getResourceAsStream(resourceName);
+        assert resourceAsStream != null;
+        return new BufferedReader(new InputStreamReader(
+                resourceAsStream,
+                StandardCharsets.UTF_8)).lines().flatMap(line -> line.chars().mapToObj(c -> String.valueOf((char) c)));
+    }
 }
